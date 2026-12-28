@@ -38,10 +38,10 @@ The installer always sets the mode to **log only** and writes the hooks of every
 **With the MSI (Intune / GPO / SCCM):** `ShellGuard-<version>-x64.msi` performs the same `--machine` install as SYSTEM. It also runs on Windows 11 ARM64 through x64 emulation.
 
 ```powershell
-msiexec /i ShellGuard-1.1.2-x64.msi /qn /l*v sg-msi.log SIEMHOST=qradar.corp SIEMPROTOCOL=tls
-msiexec /i ShellGuard-1.1.2-x64.msi /qn SIEMPROTOCOL=https SIEMFORMAT=hec SIEMURL=https://splunk:8088/services/collector/event SIEMTOKEN=...
-msiexec /i ShellGuard-1.1.2-x64.msi /qn CONFIGDIR=\\fileserver\shellguard   # signed state.json / policy.yaml / siem.yaml (+ .sig)
-msiexec /x ShellGuard-1.1.2-x64.msi /qn
+msiexec /i ShellGuard-1.1.3-x64.msi /qn /l*v sg-msi.log SIEMHOST=qradar.corp SIEMPROTOCOL=tls
+msiexec /i ShellGuard-1.1.3-x64.msi /qn SIEMPROTOCOL=https SIEMFORMAT=hec SIEMURL=https://splunk:8088/services/collector/event SIEMTOKEN=...
+msiexec /i ShellGuard-1.1.3-x64.msi /qn CONFIGDIR=\\fileserver\shellguard   # signed state.json / policy.yaml / siem.yaml (+ .sig)
+msiexec /x ShellGuard-1.1.3-x64.msi /qn
 ```
 
 Properties: `SIEMHOST`, `SIEMPORT`, `SIEMPROTOCOL` (tls | tcp | udp | https), `SIEMFORMAT` (leef | cef | json; for https: hec | json), `SIEMURL`, `SIEMTOKEN`, `SIEMCA`, `CONFIGDIR`, `TOOLS`. If a step fails, the install is rolled back and any hooks written are removed. `SIEMTOKEN` is kept out of the MSI log. The exe takes the same options as `--siem-format`, `--siem-url`, `--siem-token` and `--config-dir`.
