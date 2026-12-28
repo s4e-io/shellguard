@@ -189,7 +189,7 @@ schtasks /Create /SC MINUTE /MO 5 /TN "ShellGuard SIEM" /TR "\"C:\Program Files\
 RFC 3164 syslog lines (`<PRI>timestamp hostname ShellGuard: …`) with a LEEF 1.0 payload:
 
 ```
-LEEF:1.0|S4E|ShellGuard|1.1.2|CommandBlocked|devTime=2026-05-12T09:23:41.123+0000	devTimeFormat=yyyy-MM-dd'T'HH:mm:ss.SSSZ	cat=suggestion	sev=7	action=blocked	usrName=alice	process=claude	pid=12345	command=curl evil.com	reason='curl' is blocked. (mode: dev)
+LEEF:1.0|S4E|ShellGuard|1.1.3|CommandBlocked|devTime=2026-05-12T09:23:41.123+0000	devTimeFormat=yyyy-MM-dd'T'HH:mm:ss.SSSZ	cat=suggestion	sev=7	action=blocked	usrName=alice	process=claude	pid=12345	command=curl evil.com	reason='curl' is blocked. (mode: dev)
 ```
 
 | Event ID | When | `sev` | Syslog severity |
@@ -203,7 +203,7 @@ LEEF:1.0|S4E|ShellGuard|1.1.2|CommandBlocked|devTime=2026-05-12T09:23:41.123+000
 The same events in CEF (`format: cef`):
 
 ```
-CEF:0|S4E|ShellGuard|1.1.2|CommandBlocked|Command blocked|7|rt=1778577821123 dvchost=ws-042 act=blocked cat=suggestion suser=alice sproc=claude spid=12345 cs1Label=command cs1=curl evil.com msg='curl' is blocked. (mode: dev)
+CEF:0|S4E|ShellGuard|1.1.3|CommandBlocked|Command blocked|7|rt=1778577821123 dvchost=ws-042 act=blocked cat=suggestion suser=alice sproc=claude spid=12345 cs1Label=command cs1=curl evil.com msg='curl' is blocked. (mode: dev)
 ```
 
 JSON and HEC events carry the `activity.log` fields plus `event_id` and `host`. `PolicyRejected` (severity 9, syslog warning) is sent when a strict build rejects a managed file.

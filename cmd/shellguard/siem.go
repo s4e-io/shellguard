@@ -43,7 +43,7 @@ import (
 // events are sent in order, a crash resumes from the last checkpoint, and an
 // interrupted batch may be sent twice.
 
-const appVersion = "1.1.2"
+const appVersion = "1.1.3"
 
 const (
 	maxQueuedField = 16 << 10 // command/reason bytes kept per queued event
