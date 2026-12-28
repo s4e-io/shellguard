@@ -695,6 +695,10 @@ func buildCandidates(rawSegment string) []string {
 	}
 
 	add(cmd)
+	// A redirection may come before the command: ">f curl x" runs curl.
+	// Splitting can leave a group's opening bracket behind: "(curl x<newline>)".
+	cmd = strings.TrimLeft(cmd, "({ ")
+	cmd = leadingRedirects.ReplaceAllString(cmd, "")
 	normed := normalizeCmd(cmd)
 	add(normed)
 
@@ -817,7 +821,8 @@ func isBlocked(command, mode string, policy Policy) (bool, string) {
 		return true, fmt.Sprintf("shell output redirection (>) is blocked in read-only mode (mode: %s)", mode)
 	}
 
-	segments := splitChained(command)
+	code, docs := prepareCommand(command)
+	segments := splitChained(code)
 	for _, segment := range segments {
 		// Check the segment itself against both blocked and allowed lists.
 		if blocked, reason := checkSegment(segment, blockedPatterns, allowedPatterns); blocked {
@@ -829,6 +834,14 @@ func isBlocked(command, mode string, policy Policy) (bool, string) {
 		for _, sub := range extractSubshells(segment) {
 			if blocked, reason := checkSegment(sub, blockedPatterns, nil); blocked {
 				return true, fmt.Sprintf("%s (subshell in: %s, mode: %s)", reason, truncate(segment, 60), mode)
+			}
+		}
+	}
+
+	for _, text := range append(executedText(segments, docs), foreignSegments(command)...) {
+		for _, part := range append([]string{text}, extractSubshells(text)...) {
+			if blocked, reason := checkSegment(part, blockedPatterns, nil); blocked {
+				return true, fmt.Sprintf("%s (mode: %s)", reason, mode)
 			}
 		}
 	}
